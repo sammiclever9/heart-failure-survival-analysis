@@ -10,3 +10,13 @@ Patients with an ejection fraction of 30% or lower had a higher rate of death th
 ## Limitations
 
 These are associations, not proof of cause. The ejection fraction cutoffs are project-defined, and the time split was chosen after viewing the survival curves. Its size depends on the split day, and some proportional hazards checks remained flagged. The model has not been validated on other patients, and the analysis assumes censoring is unrelated to risk of death.
+
+## Dashboard
+![Survival curves by ejection fraction and adjusted hazard ratios](figures/dashboard.png)
+
+## Data
+UCI Machine Learning Repository, Heart Failure Clinical Records (CC BY 4.0).
+Save the CSV to data/raw/ before running analysis.R.
+
+## Reproduce
+Install the survival package if needed, then run analysis.R from the project folder.
