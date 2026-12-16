@@ -1,0 +1,8 @@
+"term","hazard_ratio","lower","upper","label","order"
+"age",1.04544471494914,1.0270482892664,1.06417065627534,"Age (per year)",5
+"log2(serum_creatinine)",1.68487489875259,1.27758063264196,2.22201507436448,"Creatinine (per doubling)",6
+"serum_sodium",0.972872610842375,0.928128539785248,1.01977374507442,"Sodium (per unit)",7
+"ef_low:strata(period)Days 0-30",1.23733083370099,0.51791728057715,2.95604655307332,"EF 30 or lower, days 0-30",1
+"ef_low:strata(period)After day 30",3.42313204498101,1.68521568370194,6.95331351986655,"EF 30 or lower, after day 30",2
+"strata(period)Days 0-30:ef_mid",1.10049151215882,0.475080834243446,2.54921158893354,"EF 31-44, days 0-30",3
+"strata(period)After day 30:ef_mid",0.637859169998339,0.272332711746497,1.49399724381882,"EF 31-44, after day 30",4
