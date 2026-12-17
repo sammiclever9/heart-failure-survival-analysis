@@ -20,3 +20,15 @@ Save the CSV to data/raw/ before running analysis.R.
 
 ## Reproduce
 Install the survival package if needed, then run analysis.R from the project folder.
+
+### Heart Failure Survival Analysis
+
+Analyzed follow-up data for 299 patients with heart failure (96 deaths)
+using R and Power BI: Kaplan-Meier curves, Cox regression and
+proportional hazards checks.
+
+Ejection fraction of 30% or lower, compared with 45% or higher, was
+associated with a higher rate of death after day 30 (adjusted HR 3.42,
+95% CI 1.69 to 6.95). The time split was exploratory.
+
+[Explore the project](https://github.com/sammiclever9/heart-failure-survival-analysis)
