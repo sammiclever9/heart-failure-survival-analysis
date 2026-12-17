@@ -1,16 +1,12 @@
-# Load the data and check its size and columns
-hf <- read.csv("C:/Users/admin/Desktop/Claude projects/heart_failure_clinical_records_dataset.csv")
-dim(hf)
-names(hf)
-
-# Count missing values and deaths
-colSums(is.na(hf))
-table(hf$DEATH_EVENT, useNA = "always")
-
 library(survival)
 
-hf <- read.csv("C:/Users/admin/Desktop/Claude projects/heart_failure_clinical_records_dataset.csv")
+# Run from the project folder
+hf <- read.csv("data/raw/heart_failure_clinical_records_dataset.csv")
 
+# Check size, missing values and deaths
+dim(hf)
+colSums(is.na(hf))
+table(hf$DEATH_EVENT, useNA = "always")
 # Check that time is positive and the event is coded 0/1
 stopifnot(all(hf$time > 0), all(hf$DEATH_EVENT %in% c(0, 1)))
 
@@ -93,31 +89,23 @@ for (day in c(30, 60, 90)) {
 
 dir.create("results", showWarnings = FALSE)
 
-# Survival curve points by ejection fraction group
+# Survival curves, starting at 100% on day 0
 s <- summary(km_ef, censored = TRUE)
 curves <- data.frame(group = sub("ef_group=", "", s$strata), day = s$time,
                      survival = s$surv, lower = s$lower, upper = s$upper,
                      at_risk = s$n.risk)
-write.csv(curves, "results/survival_curves.csv", row.names = FALSE)
-
-# Hazard ratios from the main time-split model
-ci <- summary(cox_time)$conf.int
-hr <- data.frame(term = rownames(ci), hazard_ratio = ci[, 1],
-                 lower = ci[, 3], upper = ci[, 4])
-write.csv(hr, "results/hazard_ratios.csv", row.names = FALSE)
-
-# Start every curve at 100% on day 0
 start <- data.frame(group = levels(hf$ef_group), day = 0, survival = 1,
                     lower = 1, upper = 1,
                     at_risk = as.vector(table(hf$ef_group)))
 write.csv(rbind(start, curves), "results/survival_curves.csv", row.names = FALSE)
 
-# Plain-language labels, in the same order as the model terms
+# Hazard ratios, labels and display order
+ci <- summary(cox_time)$conf.int
+hr <- data.frame(term = rownames(ci), hazard_ratio = ci[, 1],
+                 lower = ci[, 3], upper = ci[, 4])
 hr$label <- c("Age (per year)", "Creatinine (per doubling)",
               "Sodium (per unit)",
               "EF 30 or lower, days 0-30", "EF 30 or lower, after day 30",
               "EF 31-44, days 0-30", "EF 31-44, after day 30")
-write.csv(hr, "results/hazard_ratios.csv", row.names = FALSE)
-
 hr$order <- c(5, 6, 7, 1, 2, 3, 4)
 write.csv(hr, "results/hazard_ratios.csv", row.names = FALSE)
